@@ -29,6 +29,42 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Руслан Хабиров. ИИ-агенты и автоматизация. Синий логотип RK." />
     <meta name="twitter:card" content="summary_large_image" />
+      <!-- Aggregate portfolio analytics (no Webvisor) -->
+    <script>
+(() => {
+  const id = 115126011;
+  const tag = 'https://mc.yandex.ru/metrika/tag.js?id=' + id;
+  window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments); };
+  window.ym.l = Date.now();
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = tag;
+  document.head.appendChild(script);
+  window.ym(id, 'init', {webvisor: false, clickmap: false, trackLinks: false, ecommerce: false});
+  const goal = (name) => window.ym(id, 'reachGoal', name);
+  const started = new WeakSet();
+  document.addEventListener('playing', (event) => {
+    const video = event.target;
+    if (video instanceof HTMLVideoElement && !started.has(video)) {
+      started.add(video);
+      goal('portfolio_video_start');
+    }
+  }, true);
+  document.addEventListener('ended', (event) => {
+    if (event.target instanceof HTMLVideoElement) goal('portfolio_video_finish');
+  }, true);
+  const recordLink = (event) => {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const link = event.target instanceof Element && event.target.closest('a[href]');
+    if (!link) return;
+    const url = new URL(link.href, location.href);
+    if (url.hostname === 't.me' && /^\/khabirov111\/?$/i.test(url.pathname)) goal('portfolio_telegram_click');
+    if (url.hostname === 'github.com' && /^\/khabirov111\/ai-agents-portfolio(?:\/|$)/i.test(url.pathname)) goal('portfolio_github_click');
+  };
+  document.addEventListener('click', recordLink, true);
+  document.addEventListener('auxclick', recordLink, true);
+})();
+    </script>
   </head>
   <body class="bg-black text-[#F5F5F7] antialiased selection:bg-[#2997FF]/30 selection:text-white">
     <div id="root"></div>
