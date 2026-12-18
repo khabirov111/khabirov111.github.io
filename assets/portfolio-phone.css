@@ -1,0 +1,15 @@
+/* Reusable graphite phone: unchanged, anonymized Telegram captures. */
+.rk-phone-trigger{display:block;border:0;padding:0;background:transparent;cursor:zoom-in;max-width:100%}
+.rk-phone{position:relative;display:block;box-sizing:border-box;width:min(280px,76vw);margin-inline:auto;padding:3.4%;padding:clamp(7px,2.1vw,11px);border-radius:16% / 7.5%;isolation:isolate}
+.rk-phone--card{width:min(258px,100%);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.rk-phone--lightbox{width:min(82vw,calc(77dvh * .47),375px);box-shadow:0 12px 30px rgba(0,0,0,.65)}
+.rk-phone-screen{display:block;position:relative;aspect-ratio:9/19.2;overflow:hidden;border-radius:13.6% / 6.4%;background:#c9dcab}
+.rk-phone-screen img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:transparent}
+.rk-phone-screen--inset img{position:absolute;width:109%;height:106.3%;max-width:none;left:-4.6%;top:-3.35%;object-fit:fill}
+.rk-phone-island{position:absolute;z-index:2;pointer-events:none;top:2%;left:50%;width:31%;height:3.8%;transform:translateX(-50%);border-radius:100vmax;background:#050505;box-shadow:0 1px 2px #12141488}
+.rk-phone-island:after{content:"";position:absolute;right:9%;top:29%;width:10%;aspect-ratio:1;border-radius:50%;background:#172234}
+.rk-phone-buttons{position:absolute;inset:0;pointer-events:none}
+.rk-phone-buttons:before,.rk-phone-buttons:after{content:"";position:absolute;z-index:-1;background:#52545a;width:4px}
+.rk-phone-buttons:before{left:-3px;top:26%;height:8%;border-radius:3px 0 0 3px;box-shadow:0 calc(0.9em + 1.4vw) #52545a}
+.rk-phone-buttons:after{right:-3px;top:31%;height:12%;border-radius:0 3px 3px 0}
+@media(min-width:640px){.rk-phone--showcase{width:332px}}
