@@ -13,3 +13,26 @@
 .rk-phone-buttons:before{left:-3px;top:26%;height:8%;border-radius:3px 0 0 3px;box-shadow:0 calc(0.9em + 1.4vw) #52545a}
 .rk-phone-buttons:after{right:-3px;top:31%;height:12%;border-radius:0 3px 3px 0}
 @media(min-width:640px){.rk-phone--showcase{width:332px}}
+
+/* Presentation chrome for cropped Telegram captures; all report pixels remain in the image. */
+.rk-phone-screen{container-type:inline-size}
+.rk-phone-screen--report,.rk-phone-screen--compact{display:flex;flex-direction:column;background:radial-gradient(ellipse at 12% 6%,#d1e2b2 0%,transparent 62%),linear-gradient(145deg,#becfa4,#91b88d 63%,#a7ca91)}
+.rk-phone-screen--compact{background:linear-gradient(150deg,#d4e4ae,#88aa8d)}
+.rk-phone-top{position:relative;display:block;flex:0 0 8.6%;color:#213328}
+.rk-phone-screen--compact .rk-phone-top{flex-basis:5.5%}
+.rk-phone-status-icons{position:absolute;top:2.5cqw;right:5.8cqw;width:18cqw;height:5.1cqw}
+.rk-phone-chatbar{position:absolute;bottom:.15cqw;inset-inline:3.5cqw;display:flex;align-items:center;justify-content:space-between;gap:2cqw;height:7.5cqw;font-size:4.15cqw;line-height:1;font-weight:650}
+.rk-phone-chat-title{display:grid;place-items:center;flex:1;align-self:stretch;border-radius:20cqw;background:#e6f3d9d4;white-space:nowrap}
+.rk-phone-chat-icon{display:block;width:4.6cqw;height:4.6cqw;flex:none}
+.rk-phone-chat-avatar,.rk-phone-composer-dot{display:grid;place-items:center;width:7.7cqw;height:7.7cqw;flex:none;border-radius:50%;background:#e5f4d2b8}
+.rk-phone-feed{display:grid;place-items:center;flex:1;min-height:0;box-sizing:border-box;overflow:hidden;padding:.6cqw 0 0}
+.rk-phone-feed .rk-phone-capture{height:100%;width:100%;object-fit:contain;min-height:0}
+.rk-phone-composer{display:flex;align-items:center;gap:2cqw;justify-content:center;flex:0 0 6.5%;padding:0 3.5cqw 2.2cqw;box-sizing:border-box;color:#213328}
+.rk-phone-compose-field{display:flex;align-items:center;flex:1;box-sizing:border-box;padding:0 3cqw;height:7.7cqw;border-radius:20cqw;background:#e5f4d2b8;color:#354632;font-size:3.9cqw}
+.rk-phone-home{display:block;position:absolute;bottom:1.7%;left:50%;width:24%;height:1.05cqw;border-radius:10cqw;transform:translateX(-50%);background:#26382d9e;pointer-events:none}
+.rk-phone-screen--compact .rk-phone-feed{margin-bottom:3.5cqw}
+.rk-phone-screen--native .rk-phone-capture{object-fit:contain}
+.rk-phone-screen--native .rk-phone-island{top:1.65%;height:3.15%}
+
+.rk-phone-feed{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.rk-phone-screen--report .rk-phone-island,.rk-phone-screen--compact .rk-phone-island{top:1.28%;height:3.24%}
