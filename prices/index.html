@@ -1316,6 +1316,7 @@
 .footer-inner{flex-wrap:wrap}
 #managed .term-card{background:linear-gradient(145deg,#102033,#080b11 80%)}
 @media(max-width:600px){.brand-mark{width:37px;height:34px}.est-title img{display:none}#clubs .rk-jump{display:none}}
+@media(min-width:1024px) and (max-width:1170px){.nav-links{gap:12px}.nav-actions .btn-glass{display:none}}
 </style>
 </head>
 <body>
@@ -1337,7 +1338,7 @@
 
       <nav class="nav-links" aria-label="Разделы прайса">
         <a class="nav-link" href="#catalog">Каталог услуг</a>
-        <a class="nav-link" href="#clubs">Для клубов</a>
+        <a class="nav-link" href="#clubs">Для компьютерных клубов</a>
         <a class="nav-link" href="#managed">Под ключ</a>
         <a class="nav-link" href="#terms">Условия</a>
       </nav>
@@ -1368,7 +1369,7 @@
             Собрать смету
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
-          <a class="btn btn-glass" href="#clubs">Пакеты для клубов</a>
+          <a class="btn btn-glass" href="#clubs">Пакеты для компьютерных клубов</a>
           <a class="btn btn-ghost" href="https://t.me/khabirov111" target="_blank" rel="noopener noreferrer">Консультация 20 мин — 0 ₽</a>
         </div>
         <div class="hero-trust">
@@ -1549,7 +1550,7 @@
           </div>
 
           <ul class="est-list" id="est-list">
-            <li class="est-empty">Выберите услуги из каталога или готовый пакет для клуба — здесь соберётся подробная смета.</li>
+            <li class="est-empty">Выберите услуги из каталога или готовый пакет для компьютерного клуба — здесь соберётся подробная смета.</li>
           </ul>
 
           <div class="est-actions">
@@ -1580,7 +1581,7 @@
           <h2 id="clubs-title" class="sec-title">Пакеты для компьютерных клубов</h2>
         </div>
         <p class="sec-sub">
-          Внедрил эти решения в своём клубе. Цены указаны за один клуб. Калькулятор исключит из сметы услуги, которые уже входят в пакет.
+          Внедрил эти решения в своём компьютерном клубе. Цены указаны за один компьютерный клуб. Калькулятор исключит из сметы услуги, которые уже входят в пакет.
         </p>
       </div>
       <div class="club-grid" id="club-grid"></div>
@@ -1670,11 +1671,11 @@
         {
           id: 'club_start',
           tier: 'ПАКЕТ 01 · СТАРТ',
-          name: 'Клуб · Старт',
+          name: 'Компьютерный клуб · Старт',
           price: 14900,
           supportPrice: 2900,
           featured: false,
-          desc: 'Отчётность одного клуба с проверкой цифр и доставкой в Telegram.',
+          desc: 'Отчётность одного компьютерного клуба с проверкой цифр и доставкой в Telegram.',
           bullets: [
             'Сменный и еженедельный отчёты',
             'Обработка Excel-выгрузок и сверка цифр кодом',
@@ -1686,7 +1687,7 @@
         {
           id: 'club_business',
           tier: 'ПАКЕТ 02 · ОПТИМАЛЬНЫЙ',
-          name: 'Клуб · Бизнес',
+          name: 'Компьютерный клуб · Бизнес',
           price: 29900,
           supportPrice: 4900,
           featured: true,
@@ -1702,14 +1703,14 @@
         {
           id: 'club_premium',
           tier: 'ПАКЕТ 03 · МАКСИМУМ',
-          name: 'Клуб · Премиум',
+          name: 'Компьютерный клуб · Премиум',
           price: 49900,
           supportPrice: 9900,
           featured: false,
-          desc: 'Для управления клубом через Telegram с голосовыми запросами и памятью диалога.',
+          desc: 'Для управления компьютерным клубом через Telegram с голосовыми запросами и памятью диалога.',
           bullets: [
             'Всё из пакета «Бизнес»',
-            'Личный ИИ-аналитик клуба (текст и голос)',
+            'Личный ИИ-аналитик компьютерного клуба (текст и голос)',
             'Аналитика смен администраторов',
             'Мониторинг оборудования'
           ],
@@ -1834,7 +1835,7 @@
           oneTimeItems.push({
             key: 'club:' + pkg.id,
             name: pkg.name + ' (пакет)',
-            kind: 'Разово · пакет для клуба',
+            kind: 'Разово · пакет для компьютерного клуба',
             price: pkg.price,
             onRemove: () => { state.selectedClub = null; state.clubSupport = false; renderAll(); }
           });
@@ -1947,7 +1948,7 @@
                   <span class="toggle-switch" aria-hidden="true"></span>
                 </div>
                 <button type="button" class="btn ${isSel ? 'btn-glass' : 'btn-primary'} btn-full" data-club-select="${pkg.id}">
-                  ${isSel ? 'Убрать пакет из сметы' : 'Выбрать пакет «' + pkg.name.replace('Клуб · ', '') + '»'}
+                  ${isSel ? 'Убрать пакет из сметы' : 'Выбрать пакет «' + pkg.name.replace('Компьютерный клуб · ', '') + '»'}
                 </button>
               </div>
             </article>
@@ -1968,7 +1969,7 @@
       function renderCatalog() {
         const container = document.getElementById('catalog-container');
         const included = getIncludedSet();
-        const pkgName = state.selectedClub ? CLUB_MAP[state.selectedClub].name.replace('Клуб · ', '') : '';
+        const pkgName = state.selectedClub ? CLUB_MAP[state.selectedClub].name.replace('Компьютерный клуб · ', '') : '';
         const q = state.search.trim().toLowerCase();
 
         let html = '';
@@ -2051,7 +2052,7 @@
         const note = document.getElementById('support-dedup-note');
         if (state.selectedClub && state.clubSupport) {
           const p = CLUB_MAP[state.selectedClub];
-          note.textContent = `Активно сопровождение пакета «${p.name.replace('Клуб · ', '')}» (от ${fmt(p.supportPrice)}/мес). Если выбрать общий тариф поддержки выше, клубное сопровождение отключится автоматически — без двойного учёта.`;
+          note.textContent = `Активно сопровождение пакета «${p.name.replace('Компьютерный клуб · ', '')}» (от ${fmt(p.supportPrice)}/мес). Если выбрать общий тариф поддержки выше, сопровождение компьютерного клуба отключится автоматически — без двойного учёта.`;
           note.classList.add('show');
         } else {
           note.classList.remove('show');
@@ -2082,7 +2083,7 @@
         const allItems = [...est.oneTimeItems, ...est.monthlyItems, ...est.extraFree];
 
         if (!allItems.length) {
-          listEl.innerHTML = '<li class="est-empty">Выберите услуги из каталога или готовый пакет для клуба — здесь соберётся подробная смета.</li>';
+          listEl.innerHTML = '<li class="est-empty">Выберите услуги из каталога или готовый пакет для компьютерного клуба — здесь соберётся подробная смета.</li>';
           return;
         }
 
@@ -2261,7 +2262,7 @@
         const id = card.getAttribute('data-svc');
         const included = getIncludedSet();
         if (included.has(id)) {
-          showToast('Эта услуга уже входит в выбранный клубный пакет');
+          showToast('Эта услуга уже входит в выбранный пакет для компьютерных клубов');
           return;
         }
         if (state.selectedServices.has(id)) state.selectedServices.delete(id);
@@ -2297,7 +2298,7 @@
           state.selectedSupport = id;
           if (state.clubSupport) {
             state.clubSupport = false;
-            showToast('Выбрана общая поддержка (клубное сопровождение снято без двойного учёта)');
+            showToast('Выбрана общая поддержка (сопровождение компьютерного клуба отключено)');
           }
         }
         renderClubs();
