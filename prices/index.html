@@ -1245,7 +1245,7 @@
     }
     .js-ready .reveal.in-view {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
     }
 
     /* Responsive 360 - 1920 */
@@ -1332,7 +1332,23 @@
 #managed .term-card{background:linear-gradient(145deg,#102033,#080b11 80%)}
 @media(max-width:600px){.brand-mark{width:37px;height:34px}.est-title img{display:none}#clubs .rk-jump{display:none}}
 @media(min-width:1024px) and (max-width:1170px){.nav-links{gap:12px}.nav-actions .btn-glass{display:none}}
-</style>
+.search-wrap { flex: 1 1 100%; max-width: none; }
+    .est-totals { grid-template-columns: minmax(0,1fr); }
+    .est-total-val { white-space: nowrap; font-size: 19px; }
+    .est-total-box { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 8px; }
+    .est-total-label { letter-spacing:.04em; }
+    .club-eyebrow { margin-top:16px; font-size:12px; color:var(--cyan); letter-spacing:.08em; text-transform:uppercase; }
+    .club-name { margin-top:4px; white-space:nowrap; }
+    .support-policy { font-size:14px; line-height:1.55; color:#b6c4d6; margin:14px 0 0; }
+    @media(max-width:1023px) {
+      html.estimate-open, html.estimate-open body { overflow:hidden; }
+      .estimator { max-height:calc(100dvh - 60px); overscroll-behavior:contain; }
+      .estimator:not(.drawer-open) { visibility:hidden; }
+      .est-list { max-height:none; overflow:visible; }
+      .cta-box > div:last-child, .cta-box .btn { width:100%; }
+      .cta-box .btn { white-space:normal; text-align:center; }
+    }
+  </style>
 </head>
 <body>
   <div class="stage-bg" aria-hidden="true">
@@ -1449,7 +1465,7 @@
         <div class="hero-mini-grid">
           <div class="hero-mini">
             <strong>1 500 ₽/ч</strong>
-            <span>почасовая ставка</span>
+            <span>минимум 2 часа</span>
           </div>
           <div class="hero-mini">
             <strong>20 мин</strong>
@@ -1464,7 +1480,7 @@
     </section>
 
     <!-- Catalog + Sticky Calculator -->
-    <section id="catalog" class="sec reveal" aria-labelledby="catalog-title">
+    <section id="catalog" class="sec" aria-labelledby="catalog-title">
       <div class="sec-head">
         <div>
           <div class="sec-kicker">ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР</div>
@@ -1506,7 +1522,7 @@
               <div class="special-card" id="hourly-card">
                 <div>
                   <div class="svc-title">Почасовая разработка и аудит</div>
-                  <div class="svc-desc" style="margin-top:4px;">Нестандартные задачи, точечный разбор, ревью и консультации сверх базового объёма.</div>
+                  <div class="svc-desc" style="margin-top:4px;">Мелкие правки, доработка сценариев и аудит. Минимальный заказ — 2 часа (3 000 ₽).</div>
                 </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
                   <span class="svc-price">от 1 500 ₽/ч</span>
@@ -1534,6 +1550,7 @@
             </div>
 
             <div class="support-grid" id="support-grid"></div>
+            <p class="support-policy">Неиспользованные часы на следующий месяц не переносятся. Реагирую на обращения в рабочее время.</p>
             <div class="dedup-banner" id="support-dedup-note" role="status"></div>
           </div>
         </div>
@@ -1600,6 +1617,7 @@
         </p>
       </div>
       <div class="club-grid" id="club-grid"></div>
+      <p class="support-policy"><strong>Сопровождение клуба.</strong> Неиспользованные часы на следующий месяц не переносятся. Реагирую на обращения в рабочее время.</p>
     <div class="rk-jump"><a href="#catalog">↑ Вернуться к смете</a></div></section>
 
     <section id="managed" class="sec reveal" aria-labelledby="managed-title">
@@ -1671,7 +1689,7 @@
       <strong id="mob-onetime">Разово: 0 ₽</strong>
       <span id="mob-monthly">В месяц: 0 ₽/мес</span>
     </div>
-    <button type="button" class="btn btn-primary btn-sm" id="btn-open-drawer">Смета (<span id="mob-count">0</span>)</button>
+    <button type="button" class="btn btn-primary btn-sm" id="btn-open-drawer" aria-controls="estimator-panel" aria-expanded="false">Смета (<span id="mob-count">0</span>)</button>
   </div>
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1739,8 +1757,7 @@
           name: 'Автоматизация и n8n',
           icon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
           items: [
-            { id: 'fix', name: 'Исправление ошибок', price: 1000, desc: 'Диагностика сбоя, починка сломанной ноды или выражения в существующем сценарии.' },
-            { id: 'tweak', name: 'Доработка сценария', price: 1500, desc: 'Добавление фильтра, нового поля, ветки или правка логики в работающем workflow.' },
+            { id: 'fix', name: 'Исправление ошибок', price: 2000, desc: 'Диагностика сбоя, починка сломанной ноды или выражения в существующем сценарии.' },
             { id: 'n8n_simple', name: 'Простой сценарий n8n', price: 2000, desc: 'Линейная связка 2–3 сервисов: триггер, обработка данных и уведомление.' },
             { id: 'api_int', name: 'Интеграция API', price: 3000, desc: 'Подключение внешнего REST API или вебхуков с авторизацией и проверкой ответов.' },
             { id: 'excel', name: 'Обработка Excel и таблиц', price: 3500, desc: 'Парсинг XLSX/CSV, сверка показателей кодом JS и запись в Google Sheets без дублей.' },
@@ -1947,7 +1964,8 @@
                   <span class="club-tier">${pkg.tier}</span>
                   <span class="club-pill ${isSel ? 'active' : ''}">${pillText}</span>
                 </div>
-                <h3 class="club-name">${pkg.name}</h3>
+                <div class="club-eyebrow">Компьютерный клуб</div>
+                <h3 class="club-name">${pkg.name.replace("Компьютерный клуб · ", "")}</h3>
                 <div class="club-price">от ${fmt(pkg.price)}</div>
                 <p class="club-desc">${pkg.desc}</p>
                 <ul class="club-list">
@@ -2170,6 +2188,7 @@
           lines.push(`Включено в пакет без доплаты: ${est.skippedDupes.join(', ')}.`);
           lines.push('');
         }
+        if (est.monthly) lines.push('Неиспользованные часы на следующий месяц не переносятся. Реагирую на обращения в рабочее время.', '');
         lines.push('Условия: цены стартовые «от»; API, сервер и подписки оплачиваются отдельно; предоплата 50%; 2 раунда правок включены; гарантия на исправление ошибок в моей работе — 1 год со дня сдачи.');
         return lines.join('\n');
       }
@@ -2287,12 +2306,12 @@
       });
 
       document.getElementById('hours-minus').addEventListener('click', () => {
-        state.hours = Math.max(0, state.hours - 1);
+        state.hours = state.hours <= 2 ? 0 : state.hours - 1;
         renderSupportAndHourly();
         renderEstimator();
       });
       document.getElementById('hours-plus').addEventListener('click', () => {
-        state.hours = Math.min(40, state.hours + 1);
+        state.hours = state.hours === 0 ? 2 : Math.min(40, state.hours + 1);
         renderSupportAndHourly();
         renderEstimator();
       });
@@ -2340,7 +2359,20 @@
       function setDrawer(open) {
         panel.classList.toggle('drawer-open', open);
         backdrop.classList.toggle('open', open);
+        document.documentElement.classList.toggle('estimate-open', open);
+        document.getElementById('btn-open-drawer').setAttribute('aria-expanded', String(open));
+        if (open) panel.scrollTop = 0;
       }
+      const compactEstimate = window.matchMedia('(max-width: 1023px)');
+      const estimateSlot = document.createComment('desktop estimate slot');
+      panel.before(estimateSlot);
+      function placeEstimate() {
+        setDrawer(false);
+        if (compactEstimate.matches) backdrop.after(panel);
+        else estimateSlot.after(panel);
+      }
+      compactEstimate.addEventListener('change', placeEstimate);
+      placeEstimate();
       document.getElementById('btn-open-drawer').addEventListener('click', () => setDrawer(true));
       document.getElementById('drawer-close').addEventListener('click', () => setDrawer(false));
       backdrop.addEventListener('click', () => setDrawer(false));
