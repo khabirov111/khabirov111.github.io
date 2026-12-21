@@ -223,27 +223,38 @@ function portfolioStatusBadge(status,onLight){const live=status==="Работа�
 
 
 function PortfolioMetricsSection(){
+  const [openMethod,setOpenMethod]=L.useState(!1);
   const items=[
     {val:"~20 ч",title:"Экономия времени в месяц",sub:"Расчётная оценка по отчётности, бару, сменам и отзывам"},
     {val:"~3 сек",title:"Сменный отчёт LANGAME",sub:"Подтверждено журналом n8n вместо ~10–15 мин руками"},
     {val:"310+",title:"Автоматических операций в месяц",sub:"Готовые отчёты, сводки, напоминания и сценарии"},
     {val:"1 440",title:"Фоновых проверок в месяц",sub:"Проактивный мониторинг клуба 24/7 по расписанию"}
   ];
-  return g.jsx("section",{id:"metrics","aria-label":"Автоматизация в цифрах",style:{background:"#000000",borderTop:"1px solid rgba(255,255,255,0.08)",padding:"64px 0"},children:g.jsxs("div",{className:"mx-auto max-w-6xl px-5 sm:px-8",children:[
-    g.jsxs("div",{className:"mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between",children:[
+  return g.jsx("section",{id:"metrics","aria-label":"Автоматизация в цифрах",style:{background:"#000000",borderTop:"1px solid rgba(255,255,255,0.08)",padding:"76px 0"},children:g.jsxs("div",{className:"mx-auto max-w-6xl px-5 sm:px-8",children:[
+    g.jsxs("div",{className:"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between",style:{marginBottom:"44px"},children:[
       g.jsxs("div",{children:[
         g.jsx("div",{style:{fontSize:"12px",fontWeight:700,letterSpacing:"0.14em",textTransform:"uppercase",color:"#2997FF"},children:"ИЗМЕРИМЫЙ ЭФФЕКТ ВНЕДРЕНИЯ"}),
-        g.jsx("h2",{className:"mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl",children:"Автоматизация в цифрах"})
+        g.jsx("h2",{className:"mt-2.5 text-2xl font-extrabold tracking-tight text-white sm:text-4xl",children:"Автоматизация в цифрах"})
       ]}),
-      g.jsx("p",{className:"max-w-md text-xs leading-relaxed text-[#86868B] sm:text-right sm:text-sm",children:"Реальные показатели действующего компьютерного клуба и рабочих сценариев в n8n"})
+      g.jsx("p",{className:"max-w-md text-sm leading-relaxed sm:text-right",style:{color:"#A1A1A6"},children:"Реальные показатели действующего компьютерного клуба и рабочих сценариев в n8n"})
     ]}),
-    g.jsx("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fit, minmax(220px, 1fr))",gap:"16px"},children:items.map(it=>
-      g.jsxs("div",{key:it.title,style:{borderRadius:"24px",border:"1px solid rgba(255,255,255,0.10)",background:"rgba(255,255,255,0.03)",padding:"24px",display:"flex",flexDirection:"column",justifyContent:"space-between"},children:[
-        g.jsx("div",{style:{fontSize:"40px",fontWeight:800,lineHeight:1.05,letterSpacing:"-0.03em",background:"linear-gradient(180deg, #FFFFFF 0%, #5AC8FA 75%, #2997FF 100%)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"},children:it.val}),
-        g.jsx("div",{style:{marginTop:"12px",fontSize:"16px",fontWeight:700,color:"#F5F5F7",lineHeight:1.25},children:it.title}),
-        g.jsx("div",{style:{marginTop:"6px",fontSize:"13px",color:"#86868B",lineHeight:1.45},children:it.sub})
+    g.jsx("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fit, minmax(220px, 1fr))",gap:"18px"},children:items.map(it=>
+      g.jsxs("div",{key:it.title,style:{borderRadius:"24px",border:"1px solid rgba(255,255,255,0.10)",background:"rgba(255,255,255,0.035)",padding:"26px 24px",display:"flex",flexDirection:"column",justifyContent:"space-between"},children:[
+        g.jsx("div",{style:{fontSize:"42px",fontWeight:800,lineHeight:1.05,letterSpacing:"-0.03em",background:"linear-gradient(180deg, #FFFFFF 0%, #5AC8FA 75%, #2997FF 100%)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"},children:it.val}),
+        g.jsx("div",{style:{marginTop:"14px",fontSize:"16px",fontWeight:700,color:"#F5F5F7",lineHeight:1.25},children:it.title}),
+        g.jsx("div",{style:{marginTop:"6px",fontSize:"13.5px",color:"#A1A1A6",lineHeight:1.45},children:it.sub})
       ]})
     )}),
-    g.jsx("p",{style:{marginTop:"18px",fontSize:"12px",lineHeight:1.55,color:"#6E6E73"},children:"Методика: скорость формирования сменного отчёта (~2.7 сек) и частота регулярных запусков (отчётность LANGAME — 35 запусков за 14 дней, Reels — 28, напоминания фонда — 42) подтверждены журналом выполнений n8n. Экономия ~20 ч/мес — консервативная расчётная оценка (типовое время ручной работы за вычетом проверки × регулярные запуски; по таблице выходит ~22 ч/мес). 1 440 проверок/мес — плановый объём проактивного мониторинга 24/7 (каждые 30 мин, 30 дней)."})
+    g.jsxs("div",{style:{marginTop:"26px"},children:[
+      g.jsxs("button",{type:"button",onClick:()=>setOpenMethod(v=>!v),"aria-expanded":openMethod,style:{display:"inline-flex",alignItems:"center",gap:"10px",padding:"10px 18px",borderRadius:"999px",border:"1px solid rgba(255,255,255,0.14)",background:"rgba(255,255,255,0.04)",color:"#E5E5EA",fontSize:"14px",fontWeight:600,cursor:"pointer",transition:"background 0.2s, border-color 0.2s"},children:[
+        g.jsx("span",{children:"Как рассчитаны показатели"}),
+        g.jsx("span",{"aria-hidden":"true",style:{color:"#5AC8FA",fontSize:"12px",lineHeight:1,transform:openMethod?"rotate(180deg)":"rotate(0deg)",transition:"transform 0.2s ease"},children:"▼"})
+      ]}),
+      openMethod&&g.jsxs("div",{style:{marginTop:"16px",borderRadius:"20px",border:"1px solid rgba(255,255,255,0.10)",background:"rgba(255,255,255,0.03)",padding:"20px 24px",color:"#C7C7CC",fontSize:"14px",lineHeight:1.65},children:[
+        g.jsxs("p",{style:{margin:"0 0 10px 0"},children:[g.jsx("strong",{style:{color:"#FFFFFF"},children:"Факты из журнала выполнений n8n: "}),"скорость формирования сменного отчёта — ~2.7 сек (округлённо ~3 сек); за 14 дней подтверждено 35 запусков отчётности LANGAME (2 смены/день + еженедельный), 28 запусков генератора Reels и 42 автоотчёта/напоминания фонда."]}),
+        g.jsxs("p",{style:{margin:"0 0 10px 0"},children:[g.jsx("strong",{style:{color:"#FFFFFF"},children:"Расчётная экономия (~20 ч/мес): "}),"консервативная оценка типового времени ручной работы за вычетом 1–3 мин на чтение готовых сводок (сменные ~11 ч + недельные/месячный ~2.7 ч + контроль конкурентов, бара и смен ~6.5 ч + отзывы по 14 карточкам ~1.9 ч ≈ 22 ч/мес; для запаса указан ориентир ~20 ч/мес)."]}),
+        g.jsxs("p",{style:{margin:"0"},children:[g.jsx("strong",{style:{color:"#FFFFFF"},children:"Плановый объём мониторинга (1 440 проверок/мес): "}),"активное расписание проактивного мониторинга клуба 24/7 (каждые 30 минут, 48 проверок в сутки × 30 дней). Генератор Reels и фоновые проверки не включаются в экономию часов."]})
+      ]})
+    ]})
   ]})});
 }
